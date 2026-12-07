@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheffield Student Rooms: prices ranked by value</title>
+<meta name="description" content="Sheffield student accommodation prices in one place, ranked by value for money for University of Sheffield and Sheffield Hallam students. Independent, no affiliation.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast">
+  <p class="kicker">Independent price comparison · no affiliation with any provider</p>
+  <h1>Sheffield student rooms, ranked by value</h1>
+  <p class="standfirst" id="standfirst">Loading prices…</p>
+</header>
+
+<main>
+<section class="controls" aria-label="Campus and filters">
+  <div class="campus">
+    <label for="campus">I study at</label>
+    <select id="campus"></select>
+  </div>
+  <details class="filters" id="filters">
+    <summary>Filters <span id="filter-count"></span></summary>
+    <div class="filter-grid">
+      <label>Budget, £/week incl. bills
+        <span class="range"><input type="range" id="f-budget" min="60" max="400" step="5" value="400"><output id="o-budget"></output></span>
+      </label>
+      <label>Max walk to campus
+        <span class="range"><input type="range" id="f-walk" min="5" max="60" step="1" value="60"><output id="o-walk"></output></span>
+      </label>
+      <fieldset><legend>Room type</legend><div id="f-types" class="chips"></div></fieldset>
+      <fieldset><legend>Who runs it</legend><div id="f-kinds" class="chips"></div></fieldset>
+      <label>Contract length
+        <select id="f-weeks">
+          <option value="">Any</option>
+          <option value="short">44 weeks or fewer</option>
+          <option value="mid">45 to 50 weeks</option>
+          <option value="long">51 weeks or more</option>
+        </select>
+      </label>
+      <label>Operator
+        <select id="f-operator"><option value="">Any</option></select>
+      </label>
+      <label>Academic year
+        <select id="f-year"><option value="">Any</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="f-bills"> Bills included only</label>
+      <label class="check"><input type="checkbox" id="f-avail" checked> Hide sold out</label>
+      <button type="button" id="f-reset" class="link">Reset filters</button>
+    </div>
+  </details>
+  <div class="bar">
+    <label>Sort
+      <select id="sort">
+        <option value="score">Best value score</option>
+        <option value="price">Lowest £/week incl. bills</option>
+        <option value="total">Lowest total contract cost</option>
+        <option value="walk">Shortest walk</option>
+        <option value="adj">Lowest £/week incl. walking time</option>
+        <option value="m2">Lowest £ per m²</option>
+      </select>
+    </label>
+    <div class="views" role="tablist">
+      <button type="button" id="v-list" role="tab" aria-selected="true">List</button>
+      <button type="button" id="v-map" role="tab" aria-selected="false">Map</button>
+    </div>
+  </div>
+  <p class="result-line" id="result-line"></p>
+</section>
+
+<section class="results" id="results">
+  <div id="map-wrap"><div id="map" aria-label="Map of rooms with price pins"></div></div>
+  <div id="list-wrap">
+    <ol id="list" class="cards"></ol>
+    <button type="button" id="more" hidden>Show more</button>
+  </div>
+</section>
+
+<section class="prose" id="cheapest">
+  <h2>Cheapest room of each type, by area</h2>
+  <p>Lowest weekly price including bills among rooms still available. Tap a row to see it.</p>
+  <div class="table-scroll"><table id="cheapest-table"></table></div>
+</section>
+
+<section class="prose" id="traps">
+  <h2>Contract-length traps</h2>
+  <p id="traps-intro"></p>
+  <div class="table-scroll"><table id="traps-table"></table></div>
+</section>
+
+<section class="prose" id="method">
+  <h2>How the ranking works</h2>
+  <div id="method-body"></div>
+</section>
+
+<section class="prose" id="sources">
+  <h2>Data sources</h2>
+  <p>Every price links to the page it came from. Sites whose terms or robots.txt rule out automated access were not collected; they are listed here as links only.</p>
+  <div class="table-scroll"><table id="sources-table"></table></div>
+  <p><a href="data/rooms.csv" download class="button">Download the data (CSV)</a></p>
+</section>
+</main>
+
+<aside id="compare" hidden aria-label="Compare rooms">
+  <div class="compare-head">
+    <strong>Compare <span id="compare-n"></span></strong>
+    <span>
+      <button type="button" id="compare-open">Open</button>
+      <button type="button" id="compare-clear" class="link">Clear</button>
+    </span>
+  </div>
+  <div id="compare-body" class="table-scroll" hidden></div>
+</aside>
+
+<footer>
+  <p><strong>Prices change; check with the provider before you decide.</strong> Figures are a snapshot taken on the "last checked" date shown on each room. Nothing here is an offer or advice.</p>
+  <p>This site has no affiliation with any accommodation provider, letting agent or university, and earns nothing from links.</p>
+  <p id="footer-sources"></p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Walk and cycle times from OSRM. Postcode locations from postcodes.io (ONS, OS open data).</p>
+</footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
