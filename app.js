@@ -80,16 +80,19 @@
   }
   let fitted = false;
   function fitMap() {
-    const pts = filtered.filter((r) => r.kind !== "private").map((r) => [r.lat, r.lon]);
-    Object.keys(META.campuses).forEach((id) => pts.push([META.campuses[id].lat, META.campuses[id].lon]));
-    if (pts.length > 1) map.fitBounds(pts, { padding: [24, 24] });
+    // the halls cluster between the two universities; a fixed city-centre view reads better than
+    // fitting every pin (Endcliffe and Ranmoor would shrink the centre to a blob)
+    map.setView([53.3790, -1.4770], 14, { animate: false });
   }
   function setView(v) {
     document.body.dataset.view = v;
-    if (map) setTimeout(() => { map.invalidateSize(); if (!fitted && map.getSize().y > 0) { fitMap(); fitted = true; } }, 60);
+    if (map) setTimeout(() => {
+      map.invalidateSize({ animate: false, pan: false });
+      const el = document.getElementById("map");
+      if (!fitted && el.offsetHeight > 50) { fitMap(); fitted = true; }   // only once the map is really on screen
+    }, 80);
     $("#v-list").setAttribute("aria-selected", String(v === "list"));
     $("#v-map").setAttribute("aria-selected", String(v === "map"));
-    if (map) setTimeout(() => map.invalidateSize(), 50);
   }
   function fmtDate(iso) {
     if (!iso) return "date not recorded";
