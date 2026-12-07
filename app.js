@@ -330,16 +330,18 @@
       " The <b>total</b> is that weekly figure times the contract weeks. Private houses that do not state a contract length are assumed to be " + META.private_house_default_weeks + " weeks, and say so.</p>" +
       "<h3>2. Measure the walk</h3><p>Walk and cycle times are routed along real paths (OpenStreetMap data, OSRM foot and bike profiles) from each building to the campus you pick. They are estimates: hills, crossings and your pace are not modelled.</p>" +
       "<h3>3. Value score</h3><p>The score asks: <i>given what this room is, what do rooms like it usually cost?</i> A regression is fitted across all " + (m.n || 0) +
-      " rows on room type, university or private hall, walk time to your campus, contract length, size, how many share the kitchen, whether bills are included, and on-site gym, cinema and study space. " +
+      " rows on room type, whether it is a University of Sheffield residence, which year's price list it is from, walk time to your campus, contract length, size, how many share the kitchen, whether bills are included, and on-site gym, cinema and study space. " +
       "<b>Score = predicted price − actual price</b>, in £ per week. Positive means cheaper than its features predict. Negative means you pay a premium for something the model cannot see (newer building, better finish, brand) or it is simply dear.</p>" +
       "<p>For " + esc(META.campuses[state.campus].label) + " the model explains " + (m.r2 == null ? "n/a" : Math.round(m.r2 * 100) + "%") + " of the price differences, with a typical miss of £" + (m.rmse || 0).toFixed(0) +
-      "/week, so treat scores within about ±£" + Math.round((m.rmse || 0) / 2) + " as noise. What the market charges, per week: studio vs en-suite " + f("type:studio") + "; shared bathroom vs en-suite " + f("type:shared-bath") +
-      "; room in a shared house vs en-suite " + f("type:house-room") + "; each extra minute of walk " + f("walk_min") + "; each extra m² " + f("size_m2") + "; on-site gym " + f("amenity:gym") +
-      "; each contract week beyond 44 " + f("contract_weeks_over_44") + ".</p>" +
+      "/week, so treat scores within about ±£" + Math.round((m.rmse || 0) / 2) + " as noise. What the market charges per week, measured against an en-suite of typical size in a 5-person flat on a 44-week contract: studio " + f("type:studio") +
+      "; shared bathroom " + f("type:shared-bath") + "; room in a shared house " + f("type:house-room") + "; each extra minute of walk " + f("walk_min") + "; each m² above typical " + f("size_vs_typical_m2") +
+      "; each extra person sharing the kitchen " + f("kitchen_share_over_5") + "; on-site gym " + f("amenity:gym") + "; each contract week beyond 44 " + f("contract_weeks_over_44") +
+      "; a University of Sheffield residence " + f("uos_residence") + "; a 2026/27 price list rather than 2027/28 " + f("year_2026_27") +
+      ". Where a listing does not state size or flat size, the room is treated as typical, so a missing fact neither helps nor hurts it.</p>" +
       "<h3>4. Two simpler yardsticks</h3><p><b>£ per m²</b> is the weekly price divided by room size, where the provider states a size (" + META.counts.rows_with_size + " rows do). " +
       "<b>£ per week including walking time</b> adds the value of your time: " + META.campus_round_trips_per_week + " return trips a week at £" + META.value_of_time_gbp_per_hour +
       " an hour. A 15-minute walk costs 5 × 2 × 15 ÷ 60 = 2.5 hours, so £" + (2.5 * META.value_of_time_gbp_per_hour).toFixed(0) + " a week.</p>" +
-      "<h3>What is missing</h3><p>Building age is not published consistently, so it is not in the model. Room size is missing for most rooms; the model then assumes a typical size for the room type. " +
+      "<h3>What is missing</h3><p>Building age is not published consistently, so it is not in the model. Room size is missing for most rooms; they are treated as typical for their type. " +
       "Unite Students, iQ and Vita buildings are not in the data because their terms rule out automated collection. University of Sheffield and Sheffield Hallam prices are for 2026/27 until the 2027/28 lists are published. Deals such as cashback are ignored.</p>";
   }
   function renderSources() {
